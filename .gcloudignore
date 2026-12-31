@@ -10,6 +10,7 @@ coverage/
 *.tsbuildinfo
 src/
 public/
+android/
 *.md
 upload/
 .gemini/
@@ -22,3 +23,8 @@ upload/
 .bashrc
 .profile
 .bash_logout
+.bash_history
+.gitconfig
+.lesshst
+.ssh/
+.gnupg/

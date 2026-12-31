@@ -1,0 +1,53 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'run.cloud.treino365.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "run.cloud.treino365.app"
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+
+        resValue "string", "app_name", "Treino 365"
+        resValue "string", "launch_url", "https://treino-365.cloud.run/"
+        resValue "string", "host_name", "treino-365.cloud.run"
+        resValue "string", "provider_authority", "run.cloud.treino365.app.fileprovider"
+        resValue "string", "asset_statements", '[{"relation": ["delegate_permission/common.handle_all_urls"], "target": {"namespace": "web", "site": "https://treino-365.cloud.run"}}]'
+    }
+
+    signingConfigs {
+        release {
+            if (project.hasProperty('TREINO365_KEYSTORE')) {
+                storeFile file(project.property('TREINO365_KEYSTORE'))
+                storePassword project.property('TREINO365_STORE_PASS')
+                keyAlias project.property('TREINO365_KEY_ALIAS')
+                keyPassword project.property('TREINO365_KEY_PASS')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (project.hasProperty('TREINO365_KEYSTORE')) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+}

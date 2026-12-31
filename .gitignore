@@ -4,6 +4,15 @@ dist/
 *.log
 .DS_Store
 
+# Android build outputs & signing keys
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.jks
+*.keystore
+public/downloads/*.apk
+
 # Ambiente / diretório home
 .gemini/
 .config/

@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "run.cloud.treino365.app",
+      "sha256_cert_fingerprints": [
+        "79:1B:D7:6E:FF:CD:60:21:17:B9:61:EE:22:3D:A3:5E:B5:D2:44:04:8F:7D:C0:0E:FA:72:B4:30:8C:A8:7D:1E"
+      ]
+    }
+  }
+]

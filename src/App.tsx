@@ -28,6 +28,7 @@ import {
   Plus,
   Route,
   Sun,
+  WifiOff,
   X,
 } from 'lucide-react';
 import {
@@ -87,6 +88,24 @@ export default function App() {
 
   const [lightbox, setLightbox] = useState<{ url: string; caption: string } | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [isOffline, setIsOffline] = useState<boolean>(() =>
+    typeof navigator !== 'undefined' ? !navigator.onLine : false,
+  );
+
+  useEffect(() => {
+    const handleOnline = () => {
+      setIsOffline(false);
+      setToast('Conexão restabelecida — sincronizando treinos!');
+      window.setTimeout(() => setToast(null), 3200);
+    };
+    const handleOffline = () => setIsOffline(true);
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, []);
 
   // Light / Dark theme preference (UI-only preference)
   const [isDark, setIsDark] = useState<boolean>(() => {
@@ -615,6 +634,19 @@ export default function App() {
 
         {/* Main Workspace */}
         <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-28 lg:pb-10 space-y-5">
+          {/* Offline Mode Banner */}
+          {isOffline && (
+            <div
+              role="status"
+              className="rounded-2xl border border-amber-400/40 bg-amber-500/10 px-4 py-3 flex items-center gap-2.5 text-xs font-semibold text-amber-700 dark:text-amber-300"
+            >
+              <WifiOff className="w-4 h-4 shrink-0" />
+              <span>
+                Modo offline ativo — você pode registrar treinos normalmente e tudo sincroniza sozinho quando a internet voltar.
+              </span>
+            </div>
+          )}
+
           {/* Auth Welcome Banner when signed out */}
           {authReady && !user && (
             <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/8 dark:bg-emerald-500/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">

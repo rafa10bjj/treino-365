@@ -22,13 +22,15 @@ const MIME_TYPES = {
   '.ico': 'image/x-icon',
   '.woff2': 'font/woff2',
   '.webmanifest': 'application/manifest+json',
+  '.apk': 'application/vnd.android.package-archive',
 };
 
 function sendFile(res, filePath) {
   const ext = path.extname(filePath).toLowerCase();
+  const baseName = path.basename(filePath).toLowerCase();
   const contentType = MIME_TYPES[ext] || 'application/octet-stream';
   const cacheControl =
-    ext === '.html' || ext === '.webmanifest'
+    ext === '.html' || ext === '.webmanifest' || baseName === 'sw.js' || baseName === 'assetlinks.json' || ext === '.apk'
       ? 'no-cache, no-store, must-revalidate'
       : 'public, max-age=31536000, immutable';
 
