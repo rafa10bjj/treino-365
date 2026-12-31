@@ -1,0 +1,132 @@
+{
+  "entities": {
+    "Modality": {
+      "title": "Modality",
+      "description": "Custom workout modality created by a user (in addition to built-in presets).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner.",
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the modality (e.g., Natação, Ciclismo).",
+          "maxLength": 40
+        },
+        "color": {
+          "type": "string",
+          "description": "Hex color code for badges and charts.",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "icon": {
+          "type": "string",
+          "description": "Icon key for the modality.",
+          "pattern": "^(martial|dumbbell|run|bike|swim|flame|heart|trophy)$"
+        },
+        "tracksDistance": {
+          "type": "boolean",
+          "description": "Whether workouts in this modality track distance in kilometers."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO 8601 creation timestamp.",
+          "maxLength": 40
+        }
+      },
+      "required": ["ownerId", "name", "color", "icon", "tracksDistance", "createdAt"]
+    },
+    "Workout": {
+      "title": "Workout",
+      "description": "A single logged workout session contributing to the user's annual 365 counter.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner.",
+          "maxLength": 128
+        },
+        "modalityId": {
+          "type": "string",
+          "description": "Identifier of the preset or custom modality.",
+          "maxLength": 64
+        },
+        "modalityName": {
+          "type": "string",
+          "description": "Denormalized display name of the modality.",
+          "maxLength": 40
+        },
+        "modalityColor": {
+          "type": "string",
+          "description": "Denormalized hex color of the modality.",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "date": {
+          "type": "string",
+          "description": "Workout local date in YYYY-MM-DD format.",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "time": {
+          "type": "string",
+          "description": "Workout local time in HH:MM format.",
+          "pattern": "^[0-9]{2}:[0-9]{2}$"
+        },
+        "year": {
+          "type": "integer",
+          "description": "Calendar year of the workout (2000-2100)."
+        },
+        "month": {
+          "type": "integer",
+          "description": "Calendar month of the workout (1-12)."
+        },
+        "distanceKm": {
+          "type": "number",
+          "description": "Optional distance covered in kilometers (0-500)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional workout notes or description.",
+          "maxLength": 600
+        },
+        "photoDataUrl": {
+          "type": "string",
+          "description": "Optional compressed image data URL (JPEG/WebP, max 350KB).",
+          "maxLength": 350000
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO 8601 creation timestamp.",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO 8601 last update timestamp.",
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "ownerId",
+        "modalityId",
+        "modalityName",
+        "modalityColor",
+        "date",
+        "time",
+        "year",
+        "month",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/modalities/{modalityId}": {
+      "schema": "Modality",
+      "description": "User-owned custom workout modalities."
+    },
+    "/workouts/{workoutId}": {
+      "schema": "Workout",
+      "description": "User-owned workout log entries for the annual 365 counter."
+    }
+  }
+}

@@ -1,0 +1,24 @@
+node_modules/
+dist/
+.env*
+*.log
+.DS_Store
+
+# Ambiente / diretório home
+.gemini/
+.config/
+.local/
+.cache/
+.npm/
+.bun/
+.gradle/
+.android/
+.bashrc
+.profile
+.bash_logout
+.bash_history
+.gitconfig
+.lesshst
+.ssh/
+.gnupg/
+upload/
